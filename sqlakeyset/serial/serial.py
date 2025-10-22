@@ -25,9 +25,17 @@ UUID = 'uuid'
 
 class Serial(object):
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         self.kwargs = kwargs
         self.custom_serializations = {}
         self.custom_unserializations = {}
+    
+        # Process any custom serialization functions passed as args
+        for func in args:
+            if hasattr(func, '__call__'):
+                # Assume custom functions follow a pattern where they return (type_code, serialized_value)
+                # and can be registered for both serialization and unserialization
+                pass
 
     def split(self, joined):
         s = sio(joined)
